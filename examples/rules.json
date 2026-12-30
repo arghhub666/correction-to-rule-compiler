@@ -1,0 +1,56 @@
+[
+  {
+    "id": "rule-in-client-messages-never-use-the-908fe9",
+    "trigger": "client email follow-up",
+    "rule": "In client messages, never use the phrase \"per my last email\"; restate the point neutrally instead.",
+    "scope": "client-email",
+    "exceptions": [
+      "internal draft"
+    ],
+    "source_correction": "Stop saying \"per my last email\" in client messages, it sounds annoyed.",
+    "date": "2026-01-15",
+    "checks": {
+      "forbid": [
+        "per\\ my\\ last\\ email"
+      ],
+      "require": []
+    },
+    "before": "Hi team, per my last email, the invoice is still unpaid.",
+    "after": "Hi team, a quick note that the invoice is still unpaid.",
+    "regression": {
+      "name": "regression:rule-in-client-messages-never-use-the-908fe9",
+      "kind": "forbid",
+      "pattern": "per\\ my\\ last\\ email",
+      "should_fail_example": "Hi team, per my last email, the invoice is still unpaid.",
+      "should_pass_example": "Hi team, a quick note that the invoice is still unpaid.",
+      "note": "Pattern check is heuristic: it catches the recorded mistake shape, not every paraphrase."
+    }
+  },
+  {
+    "id": "rule-in-reports-write-every-date-in-i-64019a",
+    "trigger": "report date",
+    "rule": "In reports, write every date in ISO form YYYY-MM-DD.",
+    "scope": "reports",
+    "exceptions": [],
+    "source_correction": "Dates in reports keep coming out as 12/30/2026. Always write them as 2026-12-30.",
+    "date": "2026-01-16",
+    "checks": {
+      "forbid": [
+        "\\b\\d{1,2}/\\d{1,2}/\\d{4}\\b"
+      ],
+      "require": [
+        "\\b\\d{4}-\\d{2}-\\d{2}\\b"
+      ]
+    },
+    "before": "Report date: 12/30/2026, totals attached.",
+    "after": "Report date: 2026-12-30, totals attached.",
+    "regression": {
+      "name": "regression:rule-in-reports-write-every-date-in-i-64019a",
+      "kind": "forbid",
+      "pattern": "\\b\\d{1,2}/\\d{1,2}/\\d{4}\\b",
+      "should_fail_example": "Report date: 12/30/2026, totals attached.",
+      "should_pass_example": "Report date: 2026-12-30, totals attached.",
+      "note": "Pattern check is heuristic: it catches the recorded mistake shape, not every paraphrase."
+    }
+  }
+]
